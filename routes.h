@@ -2,6 +2,6 @@
 #ifndef ROUTES_H
 #define ROUTES_H
 
-void displayRoutes(void);
+void searchRoutes(void);
 
 #endif

@@ -30,6 +30,9 @@ int loginPassenger(char loggedInID[])
     printf("Enter Password: ");
     scanf("%49s", enteredPassword);
 
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
+
     fp = fopen("passengers.txt", "r");
 
     if (fp == NULL)

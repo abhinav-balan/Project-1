@@ -1,12 +1,13 @@
-
 #include <stdio.h>
 #include "passenger.h"
 #include "routes.h"
 #include "auth.h"
+#include "bus.h"
 
 int main()
 {
     int choice;
+    char input[20];
     int loginStatus;
     int dashboardChoice;
 
@@ -22,11 +23,16 @@ int main()
         printf("\n2. Passenger Login");
         printf("\n3. Exit");
 
-        printf("\n\nEnter your choice: ");
-        scanf("%d", &choice);
+       printf("\n\nEnter your choice: ");
 
-        int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF);
+     fgets(input, sizeof(input), stdin);
+
+     if (sscanf(input, "%d", &choice) != 1)
+     {
+        printf("\nInvalid input! Please enter a number between 1 and 3.\n");
+        choice = 0;
+        continue;
+     }
 
         switch (choice)
         {
@@ -55,18 +61,21 @@ int main()
                         printf("\n6. Logout");
 
                         printf("\n\nEnter your choice: ");
-                        scanf("%d", &dashboardChoice);
 
-                        ch = getchar();
-                        while (ch != '\n' && ch != EOF)
+                        fgets(input, sizeof(input), stdin);
+
+                        if (sscanf(input, "%d", &dashboardChoice) != 1)
                         {
-                            ch = getchar();
-                        }
+                            printf("\nInvalid input! Please enter a valid number.\n");
+                            dashboardChoice = 0;
+                            continue;
+}
+                       
 
                         switch (dashboardChoice)
                         {
                             case 1:
-                                displayRoutes();
+                                searchRoutes();
                                 break;
 
                             case 2:
