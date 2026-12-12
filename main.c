@@ -57,8 +57,7 @@ int main()
                         printf("\n2. Book Bus Tickets");
                         printf("\n3. View My Bookings");
                         printf("\n4. Cancel Ticket");
-                        printf("\n5. Check Seat Availability");
-                        printf("\n6. Logout");
+                        printf("\n5. Logout");
 
                         printf("\n\nEnter your choice: ");
 
@@ -75,26 +74,22 @@ int main()
                         switch (dashboardChoice)
                         {
                             case 1:
-                                searchRoutes();
+                                searchRoutes(0, loggedInID);
                                 break;
 
                             case 2:
-                                printf("\nTicket booking will be added later.\n");
+                               searchRoutes(1, loggedInID);
                                 break;
 
                             case 3:
-                                printf("\nBooking history will be added later.\n");
+                                viewMyBookings(loggedInID);
                                 break;
 
                             case 4:
-                                printf("\nCancellation will be added later.\n");
+                                cancelTicket(loggedInID);
                                 break;
 
                             case 5:
-                                printf("\nSeat availability will be added later.\n");
-                                break;
-
-                            case 6:
                                 printf("\nLogged out successfully!\n");
                                 break;
 
@@ -102,7 +97,7 @@ int main()
                                 printf("\nInvalid choice! Select between 1 and 6.\n");
                         }
 
-                    } while (dashboardChoice != 6);
+                    } while (dashboardChoice != 5);
                 }
 
                 break;

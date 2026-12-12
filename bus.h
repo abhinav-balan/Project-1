@@ -12,9 +12,18 @@ typedef struct
     char departure[15];
     char arrival[15];
     int fare;
+    int totalSeats;
+    int availableSeats;
 
 } Bus;
 
 void displayAvailableBuses(const char source[], const char destination[], const char journeyDate[]);
+
+void bookBusTicket(const char source[], const char destination[],
+                   const char journeyDate[], const char passengerID[]);
+
+void viewMyBookings(const char passengerID[]);
+
+void cancelTicket(const char passengerID[]);
 
 #endif

@@ -9,31 +9,18 @@
 
 char cities[TOTAL_CITIES][40] =
 {
-    "Pune",
-    "Mumbai",
-    "Nagpur",
-    "Nashik",
-    "Kolhapur",
-    "Satara",
-    "Solapur",
-    "Sangli",
-    "Chhatrapati Sambhajinagar",
-    "Amravati",
-    "Thane",
-    "Ahilyanagar",
-    "Ratnagiri",
-    "Jalgaon",
-    "Latur"
+    "Pune", "Mumbai", "Nagpur", "Nashik", "Kolhapur",
+    "Satara", "Solapur", "Sangli", "Chhatrapati Sambhajinagar",
+    "Amravati", "Thane", "Ahilyanagar", "Ratnagiri",
+    "Jalgaon", "Latur"
 };
 
-// Check whether a year is a leap year
 int isLeapYear(int year)
 {
     return (year % 400 == 0 ||
            (year % 4 == 0 && year % 100 != 0));
 }
 
-// Validate journey date
 int validateJourneyDate(int day, int month, int year)
 {
     int daysInMonth[] =
@@ -51,7 +38,6 @@ int validateJourneyDate(int day, int month, int year)
     if (day < 1 || day > daysInMonth[month - 1])
         return 0;
 
-    // Get today's date
     time_t now = time(NULL);
     struct tm *today = localtime(&now);
 
@@ -62,16 +48,10 @@ int validateJourneyDate(int day, int month, int year)
     int currentMonth = today->tm_mon + 1;
     int currentDay = today->tm_mday;
 
-    // Reject past dates
-    if (year < currentYear)
-        return 0;
-
-    if (year == currentYear && month < currentMonth)
-        return 0;
-
-    if (year == currentYear &&
-        month == currentMonth &&
-        day < currentDay)
+    if (year < currentYear ||
+        (year == currentYear && month < currentMonth) ||
+        (year == currentYear && month == currentMonth &&
+         day < currentDay))
         return 0;
 
     return 1;
@@ -84,30 +64,39 @@ void displayCities(void)
     printf("\n========== AVAILABLE CITIES ==========\n");
 
     for (i = 0; i < TOTAL_CITIES; i++)
-    {
         printf("%2d. %s\n", i + 1, cities[i]);
-    }
 
     printf("======================================\n");
 }
 
-void searchRoutes(void)
+void searchRoutes(int bookingMode, const char passengerID[])
 {
     int source, destination;
+    char dateInput[20];
+    int day, month, year;
+    char extra;
+    int ch;
 
-    printf("\n======================================\n");
-    printf("          SEARCH BUS ROUTES\n");
-    printf("======================================\n");
+    printf("\n========== SEARCH BUS ROUTES ==========\n");
 
     displayCities();
 
     printf("\nEnter starting city number: ");
-    scanf("%d", &source);
+    if (scanf("%d", &source) != 1)
+    {
+        printf("\nInvalid input!\n");
+        while ((ch = getchar()) != '\n' && ch != EOF);
+        return;
+    }
 
     printf("Enter destination city number: ");
-    scanf("%d", &destination);
+    if (scanf("%d", &destination) != 1)
+    {
+        printf("\nInvalid input!\n");
+        while ((ch = getchar()) != '\n' && ch != EOF);
+        return;
+    }
 
-    int ch;
     while ((ch = getchar()) != '\n' && ch != EOF);
 
     if (source < 1 || source > TOTAL_CITIES ||
@@ -123,35 +112,36 @@ void searchRoutes(void)
         return;
     }
 
-    char dateInput[20];
-    int day, month, year;
-    char extra;
-
     while (1)
     {
         printf("\nEnter journey date (DD/MM/YYYY): ");
 
         if (fgets(dateInput, sizeof(dateInput), stdin) == NULL)
-        {
-            printf("Unable to read date.\n");
             return;
-        }
 
         if (sscanf(dateInput, "%d/%d/%d %c",
                    &day, &month, &year, &extra) == 3 &&
             validateJourneyDate(day, month, year))
-        {
             break;
-        }
 
         printf("\nInvalid date! Enter a valid current or future date.\n");
     }
 
-    printf("\n========== SELECTED ROUTE ==========\n");
+    dateInput[strcspn(dateInput, "\n")] = '\0';
 
+    printf("\n========== SELECTED ROUTE ==========\n");
     printf("Starting City : %s\n", cities[source - 1]);
     printf("Destination   : %s\n", cities[destination - 1]);
 
-    printf("\nRoute selected successfully!\n");
-    displayAvailableBuses(cities[source - 1], cities[destination - 1],   dateInput);
+    displayAvailableBuses(cities[source - 1],
+                          cities[destination - 1],
+                          dateInput);
+
+    if (bookingMode == 1)
+    {
+        bookBusTicket(cities[source - 1],
+                      cities[destination - 1],
+                      dateInput,
+                      passengerID);
+    }
 }
